@@ -1,0 +1,31 @@
+{
+  "medications": [
+    {
+      "name": "Lisinopril",
+      "dosage": "10mg",
+      "frequency": "Once daily in the morning",
+      "purpose": "Blood pressure"
+    },
+    {
+      "name": "Metformin",
+      "dosage": "500mg",
+      "frequency": "Twice daily with meals",
+      "purpose": "Diabetes"
+    }
+  ],
+  "appointments": [
+    {
+      "doctor": "Dr. Sarah Jenkins",
+      "specialty": "Cardiologist",
+      "time": "2026-07-15 10:00 AM",
+      "details": "Routine heart checkup"
+    },
+    {
+      "doctor": "Dr. Alan Smith",
+      "specialty": "Ophthalmologist",
+      "time": "2026-08-01 02:30 PM",
+      "details": "Annual eye exam"
+    }
+  ],
+  "check_ins": []
+}

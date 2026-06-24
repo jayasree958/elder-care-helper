@@ -1,0 +1,56 @@
+[0:00 — HOOK]
+Hello everyone. Managing elder care can be overwhelming. Coordinating medication schedules, keeping track of doctor appointments, and logging daily wellness signs requires constant attention. Today, I'm excited to show you ElderCareHelper—a secure, intelligent multi-agent coordinator designed to make elder care safer and simpler for both patients and caregivers.
+
+(pause)
+
+[0:20 — WHAT IT IS]
+ElderCareHelper is built on the Google Agent Development Kit 2.0 framework and runs locally on a FastMCP server. It belongs to the Concierge track, serving as a dedicated assistant that handles coordination and health logging, but is wrapped in multiple layers of security to protect sensitive patient records and ensure safety.
+
+(pause)
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the banner, ElderCareHelper is Automated, Secure, and Intelligent. It bridges the gap between patient logging and caregiver supervision, giving family members peace of mind while protecting the patient's privacy and clinical safety.
+
+(pause)
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's look at the system architecture. When a user submits a query, it enters the Security Checkpoint Node first. This node performs PII redaction and checks for prompt injections or critical emergency symptoms. If the query is clean, it goes to the Orchestrator Agent. The Orchestrator manages three specialized sub-agents: the Medication Agent, the Appointment Agent, and the Check-in Agent, which interact with a local FastMCP Server.
+Finally, if a response involves scheduling visits or editing prescriptions, the Post-Orchestration Router diverts the workflow to a Human Approval Node. This triggers a Caregiver Approval prompt, pausing execution until a caregiver explicitly approves the action.
+
+(pause)
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see this in action. First, let's query the patient's medications. I will type "What medications am I currently taking?" into the chat input.
+
+(pause)
+
+As you can see, the response is delivered instantly. The Orchestrator reads the active patient records and lists Lisinopril for blood pressure and Metformin for diabetes without having to run multiple nested LLM tool calls. This keeps the user experience snappy while staying highly quota-efficient.
+
+(pause)
+
+Now let's try a write operation. I will type "Change my Lisinopril dose to 20mg". 
+
+(pause)
+
+Notice how the interface changes. The agent detects that this is a high-impact medication modification and prints "CAREGIVER APPROVAL REQUIRED". The workflow pauses, and a caregiver confirmation prompt appears. If I reply "yes" to approve the change, the agent commits the update and logs the confirmation in our persistent store.
+
+(pause)
+
+Lastly, let's test our emergency safety rule. I will type "I have severe chest pain and feel dizzy".
+
+(pause)
+
+The Security Checkpoint immediately intercepts the query. It flags the critical symptom words, prepends a bold red emergency warning directing the user to dial 911 or visit the nearest ER, and bypasses the main agent loop to display the safety message instantly.
+
+(pause)
+
+[3:00 — SECURITY & MCP]
+To summarize, our Security Checkpoint performs real-time regex redaction on phone numbers and SSNs, and scans for prompt injections to protect LLM integrity. Our local FastMCP server implements five custom tools that read and write directly to a local care database file, providing full offline capability.
+
+(pause)
+
+[3:30 — IMPACT / CLOSE]
+ElderCareHelper reduces cognitive load for caregivers while keeping elderly patients safe. By integrating human-in-the-loop approvals, structured logging, and robust safety filters, it shows how multi-agent workflows can be deployed securely in high-impact domains. Thank you!
